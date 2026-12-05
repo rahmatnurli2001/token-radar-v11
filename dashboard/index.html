@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v11 — pre-token protocols, ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">TR</div>
+    <div>
+      <h1>Token Radar <span class="v">v11</span></h1>
+      <p class="sub">Pre-token protocols, ranked by implied value — fitted from the market, not guessed.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="strip" id="integrity" aria-label="Self-checks"></section>
+
+<section class="kpis" id="kpis" aria-label="Validation"></section>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-view="board" role="tab">Board</button>
+  <button class="tab" data-view="ledger" role="tab">Ledger · 758</button>
+  <button class="tab" data-view="live" role="tab">Live tokens · 24</button>
+  <button class="tab" data-view="method" role="tab">Method</button>
+</nav>
+
+<main>
+  <section id="view-board" class="view">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+      <select id="f-cat" aria-label="Category"><option value="">All categories</option></select>
+      <select id="f-chain" aria-label="Chain"><option value="">All chains</option></select>
+      <select id="f-verdict" aria-label="Verdict">
+        <option value="">All verdicts</option><option>FARM</option><option>THIN</option><option>SKIP</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="f-watch"> Watchlist only</label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tablewrap">
+      <table id="board">
+        <thead><tr>
+          <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
+          <th data-sort="chains">Chains</th><th data-sort="tvl_usd" class="num">TVL</th>
+          <th data-sort="change_7d" class="num">7d</th><th data-sort="age_days" class="num">Age</th>
+          <th data-sort="fitted_value_usd" class="num">Fitted value</th><th data-sort="odds" class="num">Odds</th>
+          <th data-sort="implied_value_usd" class="num">Implied value</th><th data-sort="verdict">Verdict</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="hint">Click a row for the full breakdown: every factor, live-token peers, and the costed farm plan.</p>
+    <article id="detail" class="detail" hidden></article>
+  </section>
+
+  <section id="view-ledger" class="view" hidden>
+    <h2>The whole universe, accounted for</h2>
+    <p class="lede">Every protocol in the snapshot sits in exactly one lane. Nothing is silently dropped.</p>
+    <div id="ledger"></div>
+  </section>
+
+  <section id="view-live" class="view" hidden>
+    <h2>Already launched — the market's own values</h2>
+    <p class="lede">The 24 largest live-token protocols by market cap. They are not ranked as launches; their
+    mcap/TVL ratios are what calibrate the peer multiples the board is fitted from.</p>
+    <div class="tablewrap"><table id="livetab">
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">mcap / TVL</th></tr></thead>
+      <tbody id="livetbody"></tbody>
+    </table></div>
+  </section>
+
+  <section id="view-method" class="view" hidden>
+    <h2>Method — one function, every row</h2>
+    <div id="method"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Token Radar v11 · snapshot <span id="asof"></span> · source: <span id="src"></span> · model radar-11.
+  Implied value = fitted value × launch odds. Fitted value = TVL × peer multiple × size × maturity × breadth.
+  The 7d growth term was tested and dropped from value — it does not price value held-out — and enters only
+  through launch odds. No protocol name is ever special-cased; every number on this page is computed from the snapshot at build time
+  and recomputed in your browser from the same data.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
